@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intro Interactiva: Mi Propia Administración</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @keyframes gradient-bg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animate-gradient {
+            background: linear-gradient(-45deg, #0f172a, #1e3a8a, #1e40af, #1e1b4b);
+            background-size: 400% 400%;
+            animation: gradient-bg 15s ease infinite;
+        }
+        .question-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .question-card.active {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            transform: scale(1.05);
+        }
+        .progress-bar {
+            transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        .floating {
+            animation: floating 3.5s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .reveal-node {
+            animation: reveal 0.5s ease-out forwards;
+        }
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .student-image-container {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            z-index: 10;
+        }
+        .student-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid white;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            display: block;
+        }
+        .aura-effect {
+            position: absolute;
+            inset: -20px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, rgba(59, 130, 246, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Barra de Progreso Superior -->
+    <div class="fixed top-0 left-0 w-full h-2 bg-slate-200 z-[100]">
+        <div id="main-progress" class="progress-bar h-full bg-blue-600 shadow-[0_0_10px_rgba(59,130,246,0.5)]" style="width: 0%"></div>
+    </div>
+
+    <main class="max-w-7xl mx-auto min-h-screen flex flex-col items-center py-10 px-6">
+        
+        <!-- Encabezado -->
+        <header class="text-center mb-10 space-y-4 reveal-node">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-900 text-blue-100 text-[10px] font-black uppercase tracking-[0.2em] rounded-full border border-blue-700">
+                <i data-lucide="user-check" class="w-3 h-3"></i> Diagnóstico de Gestión Personal
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black text-slate-950 tracking-tighter leading-none">
+                ¿En qué soy mejor administrador <br class="hidden md:block text-blue-700"> de mi propia vida?
+            </h1>
+            <p class="text-slate-500 max-w-xl mx-auto text-sm">
+                Haz clic en cada área para reflexionar sobre tu gestión en entornos <span class="font-bold text-blue-600 uppercase">Vuca/Bani</span>.
+            </p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
+            
+            <!-- Preguntas Izquierda -->
+            <div class="lg:col-span-3 space-y-4 order-2 lg:order-1">
+                <div id="q-1" onclick="toggleQuestion(1)" class="question-card bg-white p-5 rounded-[2rem] border-2 border-slate-100 shadow-lg cursor-pointer group relative">
+                    <div id="check-1" class="absolute -top-1 -right-1 bg-blue-600 text-white p-1 rounded-full opacity-0 transition-opacity">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-blue-50 text-blue-700 rounded-xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                            <i data-lucide="calendar" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-slate-900 uppercase text-[10px] tracking-widest mb-1">1. Planeación</h3>
+                            <p class="text-slate-600 text-[11px] italic leading-tight">¿Cómo planeas tu semana para alcanzar tus metas?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="q-2" onclick="toggleQuestion(2)" class="question-card bg-white p-5 rounded-[2rem] border-2 border-slate-100 shadow-lg cursor-pointer group relative">
+                    <div id="check-2" class="absolute -top-1 -right-1 bg-blue-600 text-white p-1 rounded-full opacity-0 transition-opacity">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-slate-100 text-slate-700 rounded-xl group-hover:bg-slate-900 group-hover:text-white transition-colors">
+                            <i data-lucide="list-checks" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-slate-900 uppercase text-[10px] tracking-widest mb-1">2. Organización</h3>
+                            <p class="text-slate-600 text-[11px] italic leading-tight">¿Cómo organizas tus actividades diarias?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Centro: Imagen e Interacción -->
+            <div class="lg:col-span-6 flex flex-col items-center order-1 lg:order-2 space-y-6">
+                <div class="student-image-container floating">
+                    <div class="aura-effect" id="aura"></div>
+                    <img 
+                        src="https://image.qwenlm.ai/public_source/ebeb3550-1096-4f9f-84e2-9f446a6af3d2/1d8a671fc-54b0-4e4e-af04-c94654431da3.png" 
+                        alt="Estudiante" 
+                        class="student-image"
+                        id="main-img"
+                    >
+                    <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-full shadow-2xl border-4 border-blue-600 w-20 h-20 flex items-center justify-center">
+                        <span id="percent-text" class="text-xl font-black text-blue-900">0%</span>
+                    </div>
+                </div>
+
+                <!-- Selector VUCA / BANI -->
+                <div class="w-full max-w-sm bg-slate-950 p-1.5 rounded-3xl shadow-xl border border-blue-900/50">
+                    <div class="flex gap-1">
+                        <button onclick="setEnv('vuca')" id="btn-vuca" class="flex-1 py-2 px-3 rounded-2xl text-[9px] font-black uppercase tracking-widest transition-all bg-blue-600 text-white">
+                            VUCA
+                        </button>
+                        <button onclick="setEnv('bani')" id="btn-bani" class="flex-1 py-2 px-3 rounded-2xl text-[9px] font-black uppercase tracking-widest transition-all text-slate-400 hover:text-white">
+                            BANI
+                        </button>
+                    </div>
+                    <div id="env-desc" class="p-4 text-center">
+                        <p class="text-blue-100 text-[11px] leading-relaxed italic">
+                            Mundo volátil e incierto. Administrar tu vida hoy exige visión clara.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preguntas Derecha -->
+            <div class="lg:col-span-3 space-y-4 order-3">
+                <div id="q-3" onclick="toggleQuestion(3)" class="question-card bg-white p-5 rounded-[2rem] border-2 border-slate-100 shadow-lg cursor-pointer group relative">
+                    <div id="check-3" class="absolute -top-1 -right-1 bg-blue-600 text-white p-1 rounded-full opacity-0 transition-opacity">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-amber-50 text-amber-600 rounded-xl group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-slate-900 uppercase text-[10px] tracking-widest mb-1">3. Dirección</h3>
+                            <p class="text-slate-600 text-[11px] italic leading-tight">¿Cómo motivas a tu equipo de trabajo?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="q-4" onclick="toggleQuestion(4)" class="question-card bg-white p-5 rounded-[2rem] border-2 border-slate-100 shadow-lg cursor-pointer group relative">
+                    <div id="check-4" class="absolute -top-1 -right-1 bg-blue-600 text-white p-1 rounded-full opacity-0 transition-opacity">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-rose-50 text-rose-600 rounded-xl group-hover:bg-rose-600 group-hover:text-white transition-colors">
+                            <i data-lucide="activity" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-slate-900 uppercase text-[10px] tracking-widest mb-1">4. Control</h3>
+                            <p class="text-slate-600 text-[11px] italic leading-tight">¿Cómo sabes si lograste tus propósitos?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón Final -->
+        <div id="final-action" class="mt-10 opacity-0 pointer-events-none transition-all duration-700 translate-y-10">
+            <button class="bg-blue-600 text-white px-12 py-4 rounded-2xl font-black uppercase text-xs tracking-[0.2em] hover:bg-blue-700 transition-all shadow-xl flex items-center gap-3">
+                Comenzar el Curso <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        let completed = { 1: false, 2: false, 3: false, 4: false };
+
+        function toggleQuestion(id) {
+            completed[id] = true;
+            document.getElementById(`q-${id}`).classList.add('active');
+            document.getElementById(`check-${id}`).style.opacity = '1';
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const total = Object.values(completed).filter(v => v).length;
+            const progress = (total / 4) * 100;
+            
+            document.getElementById('main-progress').style.width = `${progress}%`;
+            document.getElementById('percent-text').innerText = `${progress}%`;
+            
+            if (total >= 4) {
+                const final = document.getElementById('final-action');
+                final.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-10');
+                final.classList.add('opacity-100', 'translate-y-0');
+                document.getElementById('aura').style.background = 'radial-gradient(circle, rgba(59, 130, 246, 0.6) 0%, rgba(59, 130, 246, 0) 70%)';
+            }
+        }
+
+        const envs = {
+            vuca: "Mundo volátil e incierto. Administrar tu vida hoy exige visión clara.",
+            bani: "Mundo frágil y ansioso. Tu organización personal es el antídoto resiliente."
+        };
+
+        function setEnv(type) {
+            const vBtn = document.getElementById('btn-vuca');
+            const bBtn = document.getElementById('btn-bani');
+            const desc = document.getElementById('env-desc');
+
+            if(type === 'vuca') {
+                vBtn.className = 'flex-1 py-2 px-3 rounded-2xl text-[9px] font-black uppercase tracking-widest transition-all bg-blue-600 text-white';
+                bBtn.className = 'flex-1 py-2 px-3 rounded-2xl text-[9px] font-black uppercase tracking-widest transition-all text-slate-400 hover:text-white';
+                desc.innerHTML = `<p class="text-blue-100 text-[11px] leading-relaxed italic">${envs.vuca}</p>`;
+            } else {
+                bBtn.className = 'flex-1 py-2 px-3 rounded-2xl text-[9px] font-black uppercase tracking-widest transition-all bg-blue-600 text-white';
+                vBtn.className = 'flex-1 py-2 px-3 rounded-2xl text-[9px] font-black uppercase tracking-widest transition-all text-slate-400 hover:text-white';
+                desc.innerHTML = `<p class="text-rose-100 text-[11px] leading-relaxed italic">${envs.bani}</p>`;
+            }
+        }
+
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+
